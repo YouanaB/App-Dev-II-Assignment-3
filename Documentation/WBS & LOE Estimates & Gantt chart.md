@@ -94,8 +94,6 @@ Total: 1 hour
 
 ## Gantt Chart
 
-## Gantt Chart
-
 ![Meal Mate Gantt Chart](./Images/Meal%20Mate%20Gantt%20Chart%20Timeline.png)
 
 ## LOE Actuals (due October 8)
