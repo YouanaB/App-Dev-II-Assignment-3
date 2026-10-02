@@ -5,6 +5,8 @@
 - At the end of the chat, I was having issues with the image URL so it gave me the correct path. It is noe relevant to the assignment really.
 - Link to the AI Chat : https://chatgpt.com/c/6abfb511-f058-83ea-8651-a03a21bbdbb7
 
+- Link to the repo: https://github.com/YouanaB/App-Dev-II-Assignment-3.git
+
 ## Work Breakdown Structure (WBS)
 
 ### Subtasks
