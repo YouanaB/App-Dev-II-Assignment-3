@@ -106,6 +106,10 @@ Total: 1 hour
 | 2. Recipe Data Model           | Create a Recipe model containing the recipe ID, name, description, ingredients, cooking time, category, image URL, and favorite status. AI was used to compare possible ways of structuring recipe information, particularly how ingredients should be represented.                                                   | Accepted |
 | 3. Navigation & Recipe Passing | Use navigation parameters to pass the selected recipe from My Recipes to Recipe Details. This allows the same Recipe Details screen to display different recipes depending on which recipe the user selects. AI was used to compare different approaches for passing recipe information between screens.              | Accepted |
 
+### Screenshot Of The Summarized Key Designs With AI
+
+![Summarized Key Designs](./Images/Summarized%20Of%20The%20Choosen%20Key%20Designs.png)
+
 ### Screenshot Of Preliminary Design With AI
 
 - Please Note: If image is not clear, I have included in the images folder in the "Documentation" folder of the repo.
