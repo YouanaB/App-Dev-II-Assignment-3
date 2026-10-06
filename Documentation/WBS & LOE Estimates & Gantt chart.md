@@ -123,3 +123,18 @@ Total: 1 hour
    ![Git Branches With Android Studio](./Images/Git%20Branches.png)
 
 ## LOE Actuals (due October 8)
+
+| Subtasks Name                      | Actual Time Allocated |
+| ---------------------------------- | --------------------- |
+| 0. Project Creation & GitHub Setup | 45 min                |
+| 1. Shared Navigation & Layout      | 10 min                |
+| 2. Add Recipe Screen               | 35 min                |
+| 3. Recipe Details Screen           | 40 min                |
+| 4. My Recipe Screen                | 45 min                |
+| 5. About Meal Mate Screen          | 20 min                |
+| 6. Testing & Final Improvements    | (1 hour)              |
+
+## AI Chat For Code Generation
+
+- AI Tool Used: Claude Code
+- Link to the chat: https://claude.ai/share/1f481ff7-88e6-4387-87af-ca73cdb8447d
