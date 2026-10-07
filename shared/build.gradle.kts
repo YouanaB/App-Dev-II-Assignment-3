@@ -52,11 +52,12 @@ kotlin {
            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
        }
     }
-    
+
     sourceSets {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
+            implementation("io.ktor:ktor-client-okhttp:3.0.1")
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -68,15 +69,25 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation("io.coil-kt.coil3:coil-compose:3.0.4")
+            implementation("io.coil-kt.coil3:coil-network-ktor3:3.0.4")   // NEW: downloads images
+        }
+        iosMain.dependencies {
+            implementation("io.ktor:ktor-client-darwin:3.0.1")            // NEW
+        }
+        jvmMain.dependencies {
+            implementation("io.ktor:ktor-client-okhttp:3.0.1")            // NEW
+        }
+        jsMain.dependencies {
+            implementation(libs.wrappers.browser)
+            implementation("io.ktor:ktor-client-js:3.0.1")                // NEW
+        }
+        wasmJsMain.dependencies {
+            implementation("io.ktor:ktor-client-js:3.0.1")                // NEW
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
-        jsMain.dependencies {
-            implementation(libs.wrappers.browser)
-        }
-    }
-}
+    }}
 
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)

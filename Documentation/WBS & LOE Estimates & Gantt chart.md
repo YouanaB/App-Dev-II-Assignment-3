@@ -132,7 +132,7 @@ Total: 1 hour
 | 3. Recipe Details Screen           | 40 min                |
 | 4. My Recipe Screen                | 45 min                |
 | 5. About Meal Mate Screen          | 20 min                |
-| 6. Testing & Final Improvements    | (1 hour)              |
+| 6. Testing & Final Improvements    | 2 hours               |
 
 ## AI Chat For Code Generation
 

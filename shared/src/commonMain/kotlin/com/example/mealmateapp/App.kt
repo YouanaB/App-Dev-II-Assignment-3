@@ -21,10 +21,29 @@ import org.jetbrains.compose.resources.painterResource
 import mealmateapp.shared.generated.resources.Res
 import mealmateapp.shared.generated.resources.compose_multiplatform
 
+/**
+ * Root composable of MealMate and the shared entry point for every platform.
+ *
+ * Each platform launcher (Android `MainActivity`, iOS view controller, desktop `main`,
+ * and the web entry points) calls this function to start the app.
+ *
+ * It does two things:
+ * 1. Wraps the whole app in [MaterialTheme], so every screen gets the same Material 3
+ *    colors, typography and shapes.
+ * 2. Shows [AppNavigation], which decides which screen is displayed (My Recipes,
+ *    Add/Edit Recipe, Recipe Details or About).
+ *
+ * The app holds no state here. Recipe data lives in RecipeProvider, and the current
+ * screen is held inside [AppNavigation].
+ *
+ * `@Preview` lets the IDE render this composable in its preview pane during development.
+ */
 @Composable
 @Preview
 fun App() {
+    // Applies the Material 3 theme to everything inside it
     MaterialTheme {
+        // Starts the app's navigation, which opens on the My Recipes screen
         AppNavigation()
-        }
     }
+}
