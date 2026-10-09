@@ -38,12 +38,16 @@ import mealmateapp.shared.generated.resources.compose_multiplatform
  *
  * `@Preview` lets the IDE render this composable in its preview pane during development.
  */
+
+import androidx.compose.runtime.Composable
+import com.example.mealmateapp.navigation.AppNavigation
+import com.example.mealmateapp.ui.theme.MealMateTheme
+
+/** Root composable: applies the MealMate theme and starts the navigation. */
 @Composable
 @Preview
 fun App() {
-    // Applies the Material 3 theme to everything inside it
-    MaterialTheme {
-        // Starts the app's navigation, which opens on the My Recipes screen
+    MealMateTheme {
         AppNavigation()
     }
 }

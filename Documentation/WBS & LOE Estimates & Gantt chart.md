@@ -6,6 +6,7 @@
 - Link to the AI Chat & Preliminary Design : https://chatgpt.com/c/6abfb511-f058-83ea-8651-a03a21bbdbb7
 
 - Link to the repo: https://github.com/YouanaB/App-Dev-II-Assignment-3.git
+- I decided to run the project on Desktop and Android Emulator.
 
 ## Work Breakdown Structure (WBS)
 
@@ -125,7 +126,7 @@ Total: 1 hour
 ## LOE Actuals (due October 8)
 
 | Subtasks Name                      | Actual Time Allocated |
-| ---------------------------------- | --------------------- |
+|------------------------------------|-----------------------|
 | 0. Project Creation & GitHub Setup | 45 min                |
 | 1. Shared Navigation & Layout      | 10 min                |
 | 2. Add Recipe Screen               | 35 min                |
@@ -133,8 +134,11 @@ Total: 1 hour
 | 4. My Recipe Screen                | 45 min                |
 | 5. About Meal Mate Screen          | 20 min                |
 | 6. Testing & Final Improvements    | 2 hours               |
+| Total Time                         | 5 hours 15 min        |
 
 ## AI Chat For Code Generation
 
 - AI Tool Used: Claude Code
-- Link to the chat: https://claude.ai/share/1f481ff7-88e6-4387-87af-ca73cdb8447d
+- Link to the chat: https://claude.ai/chat/665fdd86-3dad-494f-9127-a56ce57ef3c5
+
+* AI Usage Log in ADR Format are documented in a file named "AI Usage Log.md".

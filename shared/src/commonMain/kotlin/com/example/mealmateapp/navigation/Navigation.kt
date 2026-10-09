@@ -2,20 +2,16 @@ package com.example.mealmateapp.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.sp
 import com.example.mealmateapp.ui.AboutMealMateScreen
 import com.example.mealmateapp.ui.AddRecipeScreen
+import com.example.mealmateapp.ui.MealMateTopBar
 import com.example.mealmateapp.ui.MyRecipesScreen
 import com.example.mealmateapp.ui.RecipeDetailsScreen
 
@@ -63,7 +59,6 @@ sealed class Screen {
  * Limitations: there is no back stack, so the Android system back button is not handled
  * here. The in-app back arrows are used instead.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppNavigation() {
     // The screen currently shown. The app starts on the recipe list.
@@ -74,7 +69,7 @@ fun AppNavigation() {
     when (val screen = currentScreen) {
 
         // Recipe list: tapping a recipe opens its details (passing only the id),
-        // the "+" button opens the add form, and "About" opens the about page.
+        // the "Add Recipe" button opens the add form, and "About" opens the about page.
         Screen.MyRecipes -> MyRecipesScreen(
             onRecipeClick = { recipeId ->
                 currentScreen = Screen.RecipeDetails(recipeId)
@@ -87,18 +82,13 @@ fun AppNavigation() {
             }
         )
 
-        // Add form wrapped in its own Scaffold to provide a top bar with a back arrow.
+        // Add form wrapped in its own Scaffold to provide a themed top bar with a back arrow.
         // After a recipe is added, the user returns to the recipe list.
         Screen.AddRecipe -> Scaffold(
             topBar = {
-                TopAppBar(
-                    title = { Text("New Recipe") },
-                    navigationIcon = {
-                        // Text-based back button, so no icon library is needed
-                        TextButton(onClick = { currentScreen = Screen.MyRecipes }) {
-                            Text("←", fontSize = 24.sp)
-                        }
-                    }
+                MealMateTopBar(
+                    title = "New Recipe",
+                    onBackClick = { currentScreen = Screen.MyRecipes }
                 )
             }
         ) { padding ->
@@ -128,15 +118,9 @@ fun AppNavigation() {
         // details screen of the same recipe, which shows the updated data.
         is Screen.EditRecipe -> Scaffold(
             topBar = {
-                TopAppBar(
-                    title = { Text("Edit Recipe") },
-                    navigationIcon = {
-                        TextButton(
-                            onClick = { currentScreen = Screen.RecipeDetails(screen.recipeId) }
-                        ) {
-                            Text("←", fontSize = 24.sp)
-                        }
-                    }
+                MealMateTopBar(
+                    title = "Edit Recipe",
+                    onBackClick = { currentScreen = Screen.RecipeDetails(screen.recipeId) }
                 )
             }
         ) { padding ->
