@@ -1,46 +1,144 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Web, Desktop (JVM).
+# Meal Mate 🍽️
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+**Plan. Cook. Enjoy.**
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+Meal Mate is a student-focused, cross-platform recipe management application built with Kotlin Multiplatform and Compose Multiplatform. It helps students organize meal ideas, discover what to cook, and manage their recipes in one convenient place.
 
-### Running the apps
+The application was developed as part of an App Development II assignment to explore multiplatform application development, shared UI, state management, navigation, and responsive design.
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## ✨ Features
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- Web app:
-  - Wasm target (faster, modern browsers): `./gradlew :webApp:wasmJsBrowserDevelopmentRun`
-  - JS target (slower, supports older browsers): `./gradlew :webApp:jsBrowserDevelopmentRun`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+### Recipe Management
+- Add new recipes with a name, description, ingredients, cooking time, category, and optional image URL.
+- Edit existing recipes.
+- Delete recipes with a confirmation dialog.
+- View detailed recipe information.
 
-### Running tests
+### Search and Organization
+- Search recipes by name or ingredient.
+- Filter recipes by category:
+  - Breakfast
+  - Lunch
+  - Dinner
+  - Snack
+  - Dessert
+  - Drink
+- Sort recipes by cooking time.
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+### Favorites
+- Mark recipes as favorites.
+- Identify favorite recipes through the application interface.
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :shared:jvmTest`
-- Web tests:
-  - Wasm target: `./gradlew :shared:wasmJsTest`
-  - JS target: `./gradlew :shared:jsTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+### Responsive Interface
+- Adaptive layouts for different screen sizes.
+- Recipe cards displayed in a responsive grid.
+- Shared interface and application logic across supported platforms.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Kotlin | Main programming language |
+| Kotlin Multiplatform | Shared application logic across platforms |
+| Compose Multiplatform | Cross-platform user interface |
+| Material 3 | UI components and styling |
+| Gradle Kotlin DSL | Project configuration and dependency management |
+| Coil 3 | Loading recipe images from URLs |
+| Ktor | Platform-specific HTTP client support |
+
+## 🏗️ Project Structure
+
+The project separates platform-specific entry points from shared application code.
+
+```text
+MealMateApp/
+├── androidApp/       # Android application
+├── desktopApp/       # Desktop application
+├── webApp/           # Web application
+├── iosApp/           # iOS application
+├── shared/
+│   └── src/
+│       └── commonMain/
+│           └── kotlin/
+│               └── com/example/mealmateapp/
+│                   ├── data/        # RecipeProvider
+│                   ├── model/       # Recipe data model
+│                   ├── navigation/  # Application navigation
+│                   └── ui/          # Application screens and components
+└── gradle/
+```
+
+### Main Screens
+
+- **My Recipes:** Displays saved recipes and provides search, filtering, sorting, and deletion functionality.
+- **Add Recipe:** Provides a form for creating and editing recipes, including input validation.
+- **Recipe Details:** Displays the selected recipe's information, ingredients, image, and favorite status.
+- **About Meal Mate:** Introduces the application, its purpose, and its main features.
+
+## ▶️ Getting Started
+
+### Prerequisites
+
+- Android Studio or IntelliJ IDEA with Kotlin Multiplatform support.
+- JDK compatible with the configured Gradle and Android Gradle Plugin versions.
+- Android SDK for Android development.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/YouanaB/App-Dev-II-Assignment-3.git
+```
+
+Open the project in Android Studio and allow Gradle to synchronize the project.
+
+### Run the Application
+
+**Android**
+1. Open the project in Android Studio.
+2. Select the `androidApp` run configuration.
+3. Choose an Android emulator or connected device.
+4. Run the application.
+
+**Desktop**
+
+Use the Gradle task:
+
+```bash
+./gradlew :desktopApp:run
+```
+
+On Windows:
+
+```bash
+gradlew.bat :desktopApp:run
+```
+
+**Web**
+
+The project includes JavaScript and WebAssembly browser targets. Their development run tasks can be executed through Gradle.
+
+## ⚠️ Current Data Storage
+
+Recipe information is currently managed through an in-memory `RecipeProvider`.
+
+This means recipes are shared between the application's screens while it is running, but they are not permanently saved. Closing and restarting the application resets the recipe list.
+
+Persistent database storage is not currently implemented.
+
+## 🎯 Project Context and Learning Objectives
+
+This project was created as an individual academic assignment for App Development II.
+
+The main learning objectives included:
+
+- Building a cross-platform application with Kotlin Multiplatform.
+- Designing reusable interfaces with Compose Multiplatform.
+- Managing shared application state.
+- Implementing navigation between multiple screens.
+- Validating user input in forms.
+- Creating responsive layouts.
+- Organizing code using data models, shared providers, and separate UI components.
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html),
-[Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/),
-[Kotlin/Wasm](https://kotl.in/wasm/)…
-
-We would appreciate your feedback on Compose/Web and Kotlin/Wasm in the public Slack channel [#compose-web](https://slack-chats.kotlinlang.org/c/compose-web).
-If you face any issues, please report them on [YouTrack](https://youtrack.jetbrains.com/newIssue?project=CMP).
+*Meal Mate — Plan. Cook. Enjoy.*
